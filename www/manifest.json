@@ -1,0 +1,77 @@
+{
+  "id": "./index.html",
+  "name": "RaceBox LIVE — Drag & Road Race",
+  "short_name": "RaceBox LIVE",
+  "description": "Aplikasi GPS Drag Timer 201m/402m, Road Race Lap Timer, dan Live Pit Wall Mekanik.",
+  "lang": "id",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen"
+  ],
+  "orientation": "portrait",
+  "theme_color": "#070709",
+  "background_color": "#070709",
+  "categories": [
+    "sports",
+    "utilities",
+    "navigation"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Drag Timer 201m",
+      "short_name": "Drag",
+      "url": "./index.html?tab=drag",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Sirkuit & Kalibrasi",
+      "short_name": "Sirkuit",
+      "url": "./index.html?tab=circuit",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Speedometer HUD",
+      "short_name": "Speedo",
+      "url": "./index.html?tab=speedo",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
