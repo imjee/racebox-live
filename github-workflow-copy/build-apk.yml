@@ -1,0 +1,79 @@
+name: Build RaceBox LIVE APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Capacitor Dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Android Native Project
+        run: |
+          test -f www/index.html || { echo "ERROR: www/index.html tidak ditemukan!"; exit 1; }
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+
+      - name: Configure Android SDK (API 34)
+        run: |
+          if [ -n "$ANDROID_HOME" ]; then
+            echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+            if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+              yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+              "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
+            fi
+          fi
+
+      - name: Apply Manifest, MainActivity & App Icons
+        run: |
+          cp android-config/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          mkdir -p android/app/src/main/java/com/jeesssiixx/raceboxlive
+          cp android-config/MainActivity.java android/app/src/main/java/com/jeesssiixx/raceboxlive/MainActivity.java
+          for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            if [ -d "android/app/src/main/res/$d" ]; then
+              cp www/icon-512.png "android/app/src/main/res/$d/ic_launcher.png"
+              cp www/icon-512.png "android/app/src/main/res/$d/ic_launcher_round.png"
+              cp www/icon-maskable-512.png "android/app/src/main/res/$d/ic_launcher_foreground.png"
+            fi
+          done
+          if [ -f "android/app/src/main/res/values/ic_launcher_background.xml" ]; then
+            sed -i 's/#FFFFFF/#070709/gi' android/app/src/main/res/values/ic_launcher_background.xml
+          fi
+
+      - name: Sync Web Assets to Android
+        run: npx cap sync android
+
+      - name: Build Installable Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RaceBox-LIVE-v3-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
