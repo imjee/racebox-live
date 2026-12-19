@@ -1,0 +1,45 @@
+==========================================================
+  PANDUAN BUILD .APK ASLI — RACEBOX LIVE v3.0
+  Pembuat: @jeesssiixx | Email: secnoteamz@gmail.com
+==========================================================
+
+IZIN ANDROID YANG SUDAH TERTANAM DI AndroidManifest.xml:
+- NETWORK : INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE
+- GPS     : ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION
+- STORAGE : READ_EXTERNAL_STORAGE (<=32), WRITE_EXTERNAL_STORAGE (<=29),
+            READ_MEDIA_IMAGES (Android 13+ untuk upload QRIS)
+- LAINNYA : WAKE_LOCK (layar tetap nyala), VIBRATE
+
+MainActivity.java otomatis memanggil dialog izin runtime Android
+(GPS & Storage) dan mengaktifkan WebView Geolocation + localStorage.
+
+----------------------------------------------------------
+CARA 1: BUILD .APK OTOMATIS DI CLOUD (GITHUB ACTIONS)
+Cocok jika TIDAK punya PC / Android Studio (bisa dari HP!)
+----------------------------------------------------------
+1. Buat akun & repository baru di https://github.com (gratis).
+2. Ekstrak racebox-live-apk-project.zip.
+3. Upload seluruh isi folder (www/, android-config/, package.json,
+   capacitor.config.json, .github/workflows/build-apk.yml) ke repo.
+   * Catatan HP: folder ".github" kadang tersembunyi di File Manager.
+     ZIP ini juga menyertakan salinan di github-workflow-copy/build-apk.yml
+     agar mudah disalin ke .github/workflows/build-apk.yml di GitHub.
+4. Buka tab "Actions" -> pilih "Build RaceBox LIVE APK".
+5. Tunggu sekitar 2-4 menit sampai centang hijau.
+6. Unduh artifact "RaceBox-LIVE-v3-APK" -> ekstrak -> install
+   file "app-debug.apk" di HP Android Anda!
+
+----------------------------------------------------------
+CARA 2: BUILD .APK LOKAL (NODE 20 + JAVA 17 + ANDROID SDK)
+----------------------------------------------------------
+- Linux / macOS : chmod +x build-apk-local.sh && ./build-apk-local.sh
+- Windows       : klik ganda build-apk-local.bat
+- Hasil APK     : android/app/build/outputs/apk/debug/app-debug.apk
+
+----------------------------------------------------------
+CARA 3: INSTALL CEPAT WEBAPK / PWABUILDER (TANPA CODING)
+----------------------------------------------------------
+1. Upload isi folder www/ ke https://app.netlify.com/drop
+2. Buka link HTTPS hasilnya di Chrome Android -> Install aplikasi,
+   ATAU tempel link tersebut ke https://www.pwabuilder.com -> Android
+   untuk mengunduh paket .APK / .AAB.

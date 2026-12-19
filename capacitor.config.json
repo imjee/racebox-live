@@ -1,0 +1,18 @@
+{
+  "appId": "com.jeesssiixx.raceboxlive",
+  "appName": "RaceBox LIVE",
+  "webDir": "www",
+  "backgroundColor": "#070709",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#070709",
+      "showSpinner": false
+    }
+  }
+}
